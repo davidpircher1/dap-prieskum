@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficiálny Výskumný Dotazník 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4a90e2;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        /* Špeciálne štýly pre finálnu otázku */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            height: 50px;
+        }
+
+        .btn-yes {
+            background-color: #2ecc71;
+        }
+        .btn-yes:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-no {
+            background-color: #e74c3c;
+            position: absolute;
+            transition: all 0.1s ease;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="header-text">
+        <h2>DAP s.r.o</h2>
+        <div class="subtitle">Prieskum životného štýlu mladých ľudí</div>
+    </div>
+
+    <!-- Otázka 1 -->
+    <div class="step active" id="step1">
+        <p><strong>Otázka 1/6:</strong> Ako najradšej dopĺňaš energiu počas náročného dňa?</p>
+        <div class="options">
+            <button onclick="nextStep(2)">Kvalitnou kávou / čajom</button>
+            <button onclick="nextStep(2)">Dobrou náladou a prechádzkou</button>
+            <button onclick="nextStep(2)">Spánkom a Netflixom</button>
+        </div>
+    </div>
+
+    <!-- Otázka 2 -->
+    <div class="step" id="step2">
+        <p><strong>Otázka 2/6:</strong> Ktorá časť týždňa je podľa teba najlepšia na socializáciu a reset?</p>
+        <div class="options">
+            <button onclick="nextStep(3)">Piatok večer</button>
+            <button onclick="nextStep(3)">Sobotné popoludnie</button>
+            <button onclick="nextStep(3)">Nedeľný chill</button>
+        </div>
+    </div>
+
+    <!-- NOVÁ Otázka 3 -->
+    <div class="step" id="step3">
+        <p><strong>Otázka 3/6:</strong> Aká atmosféra v podniku ti najviac vyhovuje, keď ideš von?</p>
+        <div class="options">
+            <button onclick="nextStep(4)">Živá, s hlasnejšou hudbou a drinkami</button>
+            <button onclick="nextStep(4)">Pokojná a útulná kaviareň</button>
+            <button onclick="nextStep(4)">Moderný minimalistický interiér</button>
+        </div>
+    </div>
+
+    <!-- NOVÁ Otázka 4 -->
+    <div class="step" id="step4">
+        <p><strong>Otázka 4/6:</strong> Aké jedlo alebo dezert preferuješ k dobrému rozhovoru?</p>
+        <div class="options">
+            <button onclick="nextStep(5)">Sladký koláč alebo cheesecake</button>
+            <button onclick="nextStep(5)">Slaný snack / chrumky</button>
+            <button onclick="nextStep(5)">Nič, stačí mi dobrý nápoj</button>
+        </div>
+    </div>
+
+    <!-- NOVÁ Otázka 5 -->
+    <div class="step" id="step5">
+        <p><strong>Otázka 5/6:</strong> Keď ťa niekto zaujme, akú formu komunikácie máš najradšej?</p>
+        <div class="options">
+            <button onclick="nextStep(6)">Písanie správ na sociálnych sieťach</button>
+            <button onclick="nextStep(6)">Osobné stretnutie a rozhovor naživo</button>
+            <button onclick="nextStep(6)">Telefonáty / Hlasové správy</button>
+        </div>
+    </div>
+
+    <div class="step" id="step6">
+        <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Nečakaná udalosť</p>
+        <p><strong>Otázka 6/6:</strong> Na základe tvojich odpovedí systém vyhodnotil, že by si mala ísť von s autorom tohto dotazníka. Súhlasíš?</p>
+        
+        <div class="btn-container">
+            <button class="btn-yes" id="yesBtn" onclick="showFinal()">Áno</button>
+            <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton(event)">Nie</button>
+        </div>
+    </div>
+
+    <div class="step" id="final">
+        <img src="cat.gif" height="200" width="200">
+        <h2>super volba!!</h2>
+        <p>napis mi do chatu, kedy mas cas :))</p>
+    </div>
+</div>
+
+<script>
+    function nextStep(stepNumber) {
+        // Skryje všetky kroky
+        document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+        
+        // Zobrazí požadovaný krok
+        document.getElementById('step' + stepNumber).classList.add('active');
+
+        // Ak sme na kroku 3, jemne upravíme dizajn na osobnejší
+        if(stepNumber === 6) {
+            document.getElementById('header-text').innerHTML = "<h2>Dôležitá otázka</h2><div class='subtitle'>Vyhodnotenie dotazníka</div>";
+            // Pre istotu resetujeme pozíciu "Nie" tlačidla
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.left = '60%';
+            noBtn.style.top = '0px';
+        }
+    }
+
+function moveNoButton(event) {
+        // Ak to spusti mobil, zabránime predvolenému správaniu (aby nekliklo)
+        if (event) {
+            event.preventDefault();
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const card = document.querySelector('.card');
+        
+        const cardWidth = card.clientWidth;
+        const cardHeight = card.clientHeight;
+        
+        // Vygenerujeme náhodné pozície o niečo bezpečnejšie vo vnútri karty
+        const randomX = Math.floor(Math.random() * (cardWidth - 110)) + 5;
+        const randomY = Math.floor(Math.random() * (cardHeight - 160)) + 40;
+
+        noBtn.style.position = 'fixed';
+        
+        const cardRect = card.getBoundingClientRect();
+        noBtn.style.left = (cardRect.left + randomX) + 'px';
+        noBtn.style.top = (cardRect.top + randomY) + 'px';
+    }
+
+    function showFinal() {
+        document.getElementById('header-text').style.display = 'none';
+        document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+        document.getElementById('final').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
